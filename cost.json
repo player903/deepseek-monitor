@@ -1,0 +1,2492 @@
+{
+    "code": 0,
+    "msg": "",
+    "data": {
+        "biz_code": 0,
+        "biz_msg": "",
+        "biz_data": [
+            {
+                "total": [
+                    {
+                        "model": "deepseek-v4-pro",
+                        "usage": [
+                            {
+                                "type": "PROMPT_TOKEN",
+                                "amount": "0"
+                            },
+                            {
+                                "type": "PROMPT_CACHE_HIT_TOKEN",
+                                "amount": "0.0958752000000000"
+                            },
+                            {
+                                "type": "PROMPT_CACHE_MISS_TOKEN",
+                                "amount": "1.2773640000000000"
+                            },
+                            {
+                                "type": "RESPONSE_TOKEN",
+                                "amount": "0.2059440000000000"
+                            },
+                            {
+                                "type": "REQUEST",
+                                "amount": "0"
+                            }
+                        ]
+                    },
+                    {
+                        "model": "deepseek-v4-flash",
+                        "usage": [
+                            {
+                                "type": "PROMPT_TOKEN",
+                                "amount": "0"
+                            },
+                            {
+                                "type": "PROMPT_CACHE_HIT_TOKEN",
+                                "amount": "0"
+                            },
+                            {
+                                "type": "PROMPT_CACHE_MISS_TOKEN",
+                                "amount": "0.0183900000000000"
+                            },
+                            {
+                                "type": "RESPONSE_TOKEN",
+                                "amount": "0.0002560000000000"
+                            },
+                            {
+                                "type": "REQUEST",
+                                "amount": "0"
+                            }
+                        ]
+                    },
+                    {
+                        "model": "deepseek-chat & deepseek-reasoner",
+                        "usage": [
+                            {
+                                "type": "PROMPT_TOKEN",
+                                "amount": "0"
+                            },
+                            {
+                                "type": "PROMPT_CACHE_HIT_TOKEN",
+                                "amount": "0"
+                            },
+                            {
+                                "type": "PROMPT_CACHE_MISS_TOKEN",
+                                "amount": "0"
+                            },
+                            {
+                                "type": "RESPONSE_TOKEN",
+                                "amount": "0"
+                            },
+                            {
+                                "type": "REQUEST",
+                                "amount": "0"
+                            }
+                        ]
+                    }
+                ],
+                "days": [
+                    {
+                        "date": "2026-06-01",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-02",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-03",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0.0799968000000000"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0.9183960000000000"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0.1297260000000000"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0.0183450000000000"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0.0002140000000000"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-04",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-05",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0.0000240000000000"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0.0000060000000000"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-06",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-07",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-08",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0.0158784000000000"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0.3589440000000000"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0.0762120000000000"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0.0000450000000000"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0.0000420000000000"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-09",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-10",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-11",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-12",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-13",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-14",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-15",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-16",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-17",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-18",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-19",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-20",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-21",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-22",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-23",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-24",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-25",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-26",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-27",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-28",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-29",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "date": "2026-06-30",
+                        "data": [
+                            {
+                                "model": "deepseek-v4-pro",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-v4-flash",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            },
+                            {
+                                "model": "deepseek-chat & deepseek-reasoner",
+                                "usage": [
+                                    {
+                                        "type": "PROMPT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_HIT_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "PROMPT_CACHE_MISS_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "RESPONSE_TOKEN",
+                                        "amount": "0"
+                                    },
+                                    {
+                                        "type": "REQUEST",
+                                        "amount": "0"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "currency": "CNY"
+            }
+        ]
+    }
+}

@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:deepseek-GUI}",
+            "name": "Debug DeepSeekMenuMonitor",
+            "target": "DeepSeekMenuMonitor",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug DeepSeekMenuMonitor"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:deepseek-GUI}",
+            "name": "Release DeepSeekMenuMonitor",
+            "target": "DeepSeekMenuMonitor",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release DeepSeekMenuMonitor"
+        }
+    ]
+}

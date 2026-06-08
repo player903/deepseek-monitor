@@ -1,0 +1,119 @@
+:root {
+  font-family: Inter, "Microsoft YaHei", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f4f7fb;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 420px; }
+button, input, select { font: inherit; }
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: #1677ff;
+  color: white;
+  cursor: pointer;
+}
+button:disabled { opacity: .6; cursor: wait; }
+button:nth-of-type(2), .modal-actions button:first-child { background: #e8eef8; color: #25324a; }
+input, select {
+  width: 100%;
+  border: 1px solid #d7deea;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: white;
+  color: #172033;
+}
+label { font-size: 12px; color: #69758c; margin-top: 12px; }
+
+.app { width: 430px; padding: 18px; }
+.header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.logo {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  color: #1677ff; background: rgba(22, 119, 255, .12);
+  font-weight: 700;
+}
+h1 { margin: 0; font-size: 18px; }
+h2 { margin: 0; font-size: 15px; }
+.status { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #69758c; margin-top: 2px; }
+.status span { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.spacer { flex: 1; }
+
+.balance-card {
+  padding: 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(22,119,255,.16), rgba(136,76,255,.10));
+  border: 1px solid rgba(255,255,255,.8);
+  box-shadow: 0 8px 24px rgba(34, 57, 101, .08);
+}
+.muted-row { display: flex; justify-content: space-between; color: #69758c; font-size: 12px; }
+.balance-value { font-size: 34px; font-weight: 800; margin: 10px 0 12px; letter-spacing: -1px; }
+.pill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pill-grid div {
+  background: rgba(255,255,255,.7);
+  border-radius: 12px;
+  padding: 9px 10px;
+}
+.pill-grid span, .pill-grid b { display: block; }
+.pill-grid span { font-size: 11px; color: #69758c; margin-bottom: 4px; }
+.pill-grid b { font-size: 12px; }
+
+.metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+.metric, .card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(34, 57, 101, .07);
+  border: 1px solid #e9edf5;
+}
+.metric { padding: 13px; display: flex; flex-direction: column; gap: 6px; }
+.metric span, .metric small, .muted { color: #69758c; font-size: 12px; }
+.metric b { font-size: 19px; }
+.card { padding: 14px; margin-top: 14px; }
+.section-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.section-title span {
+  font-size: 11px;
+  color: #69758c;
+  border-radius: 99px;
+  background: #eef3fa;
+  padding: 4px 8px;
+}
+.model-row {
+  display: flex; align-items: center; gap: 10px;
+  background: #f6f8fc;
+  border-radius: 12px;
+  padding: 10px;
+  margin-top: 8px;
+}
+.model-icon {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(22, 119, 255, .12);
+  color: #1677ff;
+}
+.model-row p { margin: 3px 0 0; font-size: 11px; color: #69758c; }
+.model-right { margin-left: auto; text-align: right; max-width: 225px; }
+.chart { display: flex; align-items: end; justify-content: space-between; min-height: 122px; padding-top: 8px; }
+.bar-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: #69758c; }
+.bar-wrap small { height: 12px; font-size: 9px; }
+.bar { width: 28px; border-radius: 6px; background: linear-gradient(180deg, rgba(22,119,255,.9), rgba(54,196,255,.55)); }
+.error { margin-top: 12px; padding: 10px; background: #fff1f0; color: #d03050; border-radius: 12px; font-size: 12px; }
+
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(12, 20, 35, .35);
+  display: grid; place-items: center;
+  padding: 20px;
+}
+.settings-modal {
+  width: 100%;
+  background: white;
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 18px 60px rgba(0,0,0,.20);
+}
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }

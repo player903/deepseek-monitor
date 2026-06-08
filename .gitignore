@@ -1,0 +1,18 @@
+.DS_Store
+
+# Swift
+.build/
+.swiftpm/
+dist/
+
+# Node / Tauri
+windows-tauri/node_modules/
+windows-tauri/dist/
+windows-tauri/src-tauri/target/
+
+# Logs
+*.log
+
+# Local env
+.env
+.env.*

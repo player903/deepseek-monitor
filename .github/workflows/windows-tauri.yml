@@ -1,0 +1,42 @@
+name: Build Windows Tauri App
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'windows-tauri/**'
+      - '.github/workflows/windows-tauri.yml'
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: windows-tauri/package-lock.json
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install frontend dependencies
+        working-directory: windows-tauri
+        run: npm install
+
+      - name: Build Tauri app
+        working-directory: windows-tauri
+        run: npm run tauri:build
+
+      - name: Upload Windows installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: DeepSeekMonitor-Windows
+          path: |
+            windows-tauri/src-tauri/target/release/bundle/msi/*.msi
+            windows-tauri/src-tauri/target/release/bundle/nsis/*.exe
