@@ -77,15 +77,23 @@ function compactTokens(value: number) {
   return value > 0 ? String(value) : ''
 }
 
+function maskToken(token: string) {
+  if (token.length <= 16) return '<短 token>'
+  return `${token.slice(0, 8)}...${token.slice(-8)}`
+}
+
 function App() {
   const [config, setConfig] = useState<AppConfig>({ api_key: '', platform_authorization: '', refresh_interval_seconds: 300 })
   const [snapshot, setSnapshot] = useState<Snapshot>({})
   const [loading, setLoading] = useState(false)
+  const [readingBrowserToken, setReadingBrowserToken] = useState(false)
+  const [browserTokenStatus, setBrowserTokenStatus] = useState('')
   const [settingsOpen, setSettingsOpen] = useState(false)
 
   async function loadConfig() {
     const value = await invoke<AppConfig>('load_config')
     setConfig(value)
+    return value
   }
 
   async function refresh() {
@@ -104,8 +112,30 @@ function App() {
     setSettingsOpen(false)
   }
 
+  async function readPlatformAuthorizationFromBrowser(options: { automatic?: boolean; baseConfig?: AppConfig } = {}) {
+    if (readingBrowserToken) return
+    setReadingBrowserToken(true)
+    if (!options.automatic) setBrowserTokenStatus('正在从浏览器读取...')
+
+    try {
+      const token = await invoke<string>('read_platform_authorization_from_browser')
+      const nextConfig = { ...(options.baseConfig ?? config), platform_authorization: token }
+      setConfig(nextConfig)
+      setBrowserTokenStatus(`已读取：${maskToken(token)}，长度 ${token.length}`)
+      await invoke('save_config', { config: nextConfig })
+      await refresh()
+    } catch (error) {
+      if (!options.automatic) setBrowserTokenStatus(`读取失败：${String(error)}`)
+    } finally {
+      setReadingBrowserToken(false)
+    }
+  }
+
   useEffect(() => {
-    loadConfig().then(refresh)
+    loadConfig().then((loadedConfig) => {
+      void readPlatformAuthorizationFromBrowser({ automatic: true, baseConfig: loadedConfig })
+      void refresh()
+    })
   }, [])
 
   useEffect(() => {
@@ -195,6 +225,10 @@ function App() {
             <label>Platform Authorization</label>
             <input type="password" value={config.platform_authorization} onChange={(event) => setConfig({ ...config, platform_authorization: event.target.value })} placeholder="Bearer ... 或直接填写 token" />
             <p className="muted">用量接口只需要 Request Headers Authorization。如果只填 token，会自动补 Bearer。</p>
+            <button type="button" onClick={() => readPlatformAuthorizationFromBrowser()} disabled={readingBrowserToken}>
+              {readingBrowserToken ? '读取中...' : '从浏览器读取 Authorization'}
+            </button>
+            {browserTokenStatus && <p className="muted">{browserTokenStatus}</p>}
             <label>刷新间隔</label>
             <select value={config.refresh_interval_seconds} onChange={(event) => setConfig({ ...config, refresh_interval_seconds: Number(event.target.value) })}>
               {intervals.map((value) => <option value={value} key={value}>{value / 60} 分钟</option>)}

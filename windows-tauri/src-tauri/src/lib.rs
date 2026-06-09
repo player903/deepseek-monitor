@@ -115,6 +115,197 @@ async fn refresh_now() -> Result<Snapshot, String> {
     Ok(snapshot)
 }
 
+#[tauri::command]
+async fn read_platform_authorization_from_browser() -> Result<String, String> {
+    tokio::task::spawn_blocking(read_platform_authorization_from_browser_files)
+        .await
+        .map_err(|error| format!("浏览器读取任务失败：{error}"))?
+        .map_err(|error| error.to_string())
+}
+
+fn read_platform_authorization_from_browser_files() -> anyhow::Result<String> {
+    let mut tokens = Vec::new();
+
+    for base in chromium_user_data_bases() {
+        for dir in find_leveldb_directories(&base) {
+            tokens.extend(scan_leveldb_directory(&dir));
+        }
+    }
+
+    tokens
+        .into_iter()
+        .filter(|token| is_likely_platform_user_token(token))
+        .max_by_key(|token| platform_token_score(token))
+        .ok_or_else(|| anyhow::anyhow!("未从 Chrome/Edge 本地存储读取到 platform.deepseek.com 的 userToken"))
+}
+
+fn chromium_user_data_bases() -> Vec<PathBuf> {
+    let mut bases = Vec::new();
+
+    if let Some(local_data) = dirs::data_local_dir() {
+        bases.push(local_data.join("Google").join("Chrome").join("User Data"));
+        bases.push(local_data.join("Microsoft").join("Edge").join("User Data"));
+    }
+
+    if let Some(data_dir) = dirs::data_dir() {
+        bases.push(data_dir.join("Google").join("Chrome"));
+        bases.push(data_dir.join("Microsoft Edge"));
+    }
+
+    bases
+}
+
+fn find_leveldb_directories(base: &PathBuf) -> Vec<PathBuf> {
+    let mut results = Vec::new();
+    visit_dirs(base, &mut |path| {
+        let path_text = path.to_string_lossy();
+        if path.file_name().and_then(|name| name.to_str()) == Some("leveldb")
+            && (path_text.contains("Local Storage") || path_text.contains("Session Storage"))
+        {
+            results.push(path.to_path_buf());
+        }
+    });
+    results
+}
+
+fn visit_dirs<F>(dir: &PathBuf, callback: &mut F)
+where
+    F: FnMut(&PathBuf),
+{
+    let Ok(entries) = fs::read_dir(dir) else { return };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        if path.is_dir() {
+            callback(&path);
+            visit_dirs(&path, callback);
+        }
+    }
+}
+
+fn scan_leveldb_directory(directory: &PathBuf) -> Vec<String> {
+    let Ok(entries) = fs::read_dir(directory) else { return Vec::new() };
+    let mut tokens = Vec::new();
+
+    for entry in entries.flatten() {
+        let path = entry.path();
+        let extension = path.extension().and_then(|value| value.to_str()).unwrap_or_default().to_ascii_lowercase();
+        if extension != "ldb" && extension != "log" {
+            continue;
+        }
+
+        if let Ok(data) = fs::read(&path) {
+            tokens.extend(extract_tokens_from_leveldb_data(&data));
+        }
+    }
+
+    tokens
+}
+
+fn extract_tokens_from_leveldb_data(data: &[u8]) -> Vec<String> {
+    if !contains_bytes(data, b"platform.deepseek.com") {
+        return Vec::new();
+    }
+
+    let mut tokens = Vec::new();
+    for needle in [b"userToken".as_slice(), b"Token".as_slice()] {
+        let mut start = 0;
+        while let Some(index) = find_bytes_from(data, needle, start) {
+            tokens.extend(ascii_token_runs_near(data, index, 260, 140));
+            start = index + needle.len();
+        }
+    }
+
+    tokens.sort();
+    tokens.dedup();
+    tokens
+}
+
+fn ascii_token_runs_near(data: &[u8], center: usize, forward_window: usize, backward_window: usize) -> Vec<String> {
+    let start = center.saturating_sub(backward_window);
+    let end = data.len().min(center + forward_window);
+    let mut results = Vec::new();
+    let mut index = start;
+
+    while index < end {
+        while index < end && !is_token_byte(data[index]) {
+            index += 1;
+        }
+
+        let run_start = index;
+        while index < end && is_token_byte(data[index]) {
+            index += 1;
+        }
+
+        let run_len = index.saturating_sub(run_start);
+        if (40..=200).contains(&run_len) {
+            if let Ok(token) = String::from_utf8(data[run_start..index].to_vec()) {
+                results.push(token);
+            }
+        }
+    }
+
+    results
+}
+
+fn is_token_byte(byte: u8) -> bool {
+    byte.is_ascii_alphanumeric() || matches!(byte, b'_' | b'+' | b'-' | b'/' | b'=')
+}
+
+fn contains_bytes(data: &[u8], needle: &[u8]) -> bool {
+    find_bytes_from(data, needle, 0).is_some()
+}
+
+fn find_bytes_from(data: &[u8], needle: &[u8], start: usize) -> Option<usize> {
+    if needle.is_empty() || data.len() < needle.len() || start >= data.len() {
+        return None;
+    }
+
+    (start..=data.len().saturating_sub(needle.len()))
+        .find(|&index| &data[index..index + needle.len()] == needle)
+}
+
+fn is_likely_platform_user_token(token: &str) -> bool {
+    if token.len() < 40 || token.len() > 200 {
+        return false;
+    }
+    if !token.bytes().all(is_token_byte) {
+        return false;
+    }
+
+    let lower = token.to_ascii_lowercase();
+    if matches!(lower.as_str(), "true" | "false" | "system" | "cny") {
+        return false;
+    }
+    if token.starts_with("eyJ") || token.starts_with("app_") || token.starts_with('/') {
+        return false;
+    }
+    if token.contains("http") || token.contains("META") || token.contains("2025") || token.contains("2026") {
+        return false;
+    }
+
+    token.contains('+') || token.contains('/') || token.len() >= 60
+}
+
+fn platform_token_score(token: &str) -> i32 {
+    let mut score = 0;
+    if token.contains('+') {
+        score += 25;
+    }
+    if token.contains('/') {
+        score += 25;
+    }
+    if (50..=100).contains(&token.len()) {
+        score += 35;
+    }
+    if (40..=120).contains(&token.len()) {
+        score += 15;
+    }
+    if token.starts_with('/') || token.starts_with("eyJ") || token.contains("2025") || token.contains("2026") {
+        score -= 100;
+    }
+    score
+}
+
 async fn fetch_balance(api_key: &str) -> anyhow::Result<BalanceResponse> {
     let client = reqwest::Client::new();
     let response = client
@@ -430,7 +621,7 @@ pub fn run() {
 
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![load_config, save_config, refresh_now])
+        .invoke_handler(tauri::generate_handler![load_config, save_config, refresh_now, read_platform_authorization_from_browser])
         .run(tauri::generate_context!())
         .expect("error while running DeepSeek Monitor");
 }

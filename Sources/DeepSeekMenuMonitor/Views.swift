@@ -505,19 +505,29 @@ struct SettingsWindowView: View {
                         .foregroundStyle(.secondary)
                     SecureField("Bearer ... 或直接填写 token", text: $appState.platformAuthorizationDraft)
                         .textFieldStyle(.roundedBorder)
-                    Text("如果只填写 token，应用会自动补上 Bearer 前缀。保存后会立即刷新用量数据。")
+                    Text("如果只填写 token，应用会自动补上 Bearer 前缀。也可以从已登录浏览器的 localStorage.userToken 自动读取。")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }
 
                 HStack {
+                    Button("从浏览器读取 Authorization") {
+                        appState.readPlatformAuthorizationFromBrowser()
+                    }
                     Button("保存 Platform Authorization") {
                         appState.savePlatformCredentials()
                     }
-                    Button("清除 Platform Authorization") {
+                    Button("清除") {
                         appState.clearPlatformCredentials()
                     }
                     Spacer()
+                }
+
+                if !appState.browserTokenReadStatus.isEmpty {
+                    Text(appState.browserTokenReadStatus)
+                        .font(.caption2)
+                        .foregroundStyle(appState.browserTokenReadStatus.hasPrefix("已读取") ? .green : .red)
+                        .textSelection(.enabled)
                 }
             }
         }
@@ -554,7 +564,7 @@ struct SettingsWindowView: View {
             Text("说明")
                 .font(.subheadline)
                 .fontWeight(.semibold)
-            Text("余额接口和 Platform 用量接口使用不同鉴权。若余额正常但今日花费/模型/7日用量为空，请确认 Platform Authorization 是否已填写且未过期。")
+            Text("余额接口和 Platform 用量接口使用不同鉴权。若余额正常但今日花费/模型/7日用量为空，请先在 Chrome、Edge 或 Safari 中打开并登录 platform.deepseek.com，然后点击“从浏览器读取 Authorization”。")
             Text("你之前发出的 Authorization 属于敏感凭据，建议在平台侧刷新或失效后使用新的凭据。")
                 .foregroundStyle(.orange)
         }

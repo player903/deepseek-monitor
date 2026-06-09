@@ -6,6 +6,7 @@ final class AppState: ObservableObject {
     @Published var snapshot = AppSnapshot()
     @Published var apiKeyDraft = ""
     @Published var platformAuthorizationDraft = ""
+    @Published var browserTokenReadStatus = ""
     @Published var isSettingsWindowPresented = false
     @Published var refreshInterval: TimeInterval {
         didSet {
@@ -16,6 +17,7 @@ final class AppState: ObservableObject {
 
     private let apiClient = DeepSeekAPIClient()
     private var refreshTask: Task<Void, Never>?
+    private var browserTokenReadTask: Task<Void, Never>?
 
     init() {
         let savedInterval = UserDefaults.standard.double(forKey: UserDefaultsKeys.refreshInterval)
@@ -23,10 +25,12 @@ final class AppState: ObservableObject {
         self.apiKeyDraft = KeychainService.shared.readAPIKey() ?? ""
         self.platformAuthorizationDraft = KeychainService.shared.readPlatformAuthorization() ?? ""
         restartTimer()
+        readPlatformAuthorizationFromBrowserAutomatically()
     }
 
     deinit {
         refreshTask?.cancel()
+        browserTokenReadTask?.cancel()
     }
 
     var hasAPIKey: Bool {
@@ -96,6 +100,57 @@ final class AppState: ObservableObject {
         } catch {
             snapshot.lastError = "保存 Platform 凭据失败：\(error.localizedDescription)"
         }
+    }
+
+    func readPlatformAuthorizationFromBrowser() {
+        readPlatformAuthorizationFromBrowserInBackground(isAutomatic: false, allowAppleScriptFallback: true)
+    }
+
+    private func readPlatformAuthorizationFromBrowserAutomatically() {
+        readPlatformAuthorizationFromBrowserInBackground(isAutomatic: true, allowAppleScriptFallback: false)
+    }
+
+    private func readPlatformAuthorizationFromBrowserInBackground(isAutomatic: Bool, allowAppleScriptFallback: Bool) {
+        guard browserTokenReadTask == nil else { return }
+
+        if !isAutomatic {
+            browserTokenReadStatus = "正在从浏览器读取..."
+        }
+
+        browserTokenReadTask = Task { [weak self] in
+            let result = await Task.detached(priority: .utility) {
+                Result { try BrowserTokenReader.readPlatformAuthorizationToken(allowAppleScriptFallback: allowAppleScriptFallback) }
+            }.value
+
+            guard let self else { return }
+            self.browserTokenReadTask = nil
+
+            switch result {
+            case let .success(token):
+                self.platformAuthorizationDraft = token
+                self.browserTokenReadStatus = "已读取：\(Self.maskToken(token))，长度 \(token.count)"
+                do {
+                    try KeychainService.shared.savePlatformAuthorization(token)
+                    self.snapshot.usageSummary = nil
+                    self.snapshot.usageAvailability = .unknown
+                    self.snapshot.lastError = nil
+                    Task { await self.refreshNow() }
+                } catch {
+                    self.browserTokenReadStatus = "保存失败：\(error.localizedDescription)"
+                    self.snapshot.lastError = "保存 Platform 凭据失败：\(error.localizedDescription)"
+                }
+            case let .failure(error):
+                if !isAutomatic {
+                    self.browserTokenReadStatus = "读取失败：\(error.localizedDescription)"
+                    self.snapshot.lastError = error.localizedDescription
+                }
+            }
+        }
+    }
+
+    private static func maskToken(_ token: String) -> String {
+        guard token.count > 16 else { return "<短 token>" }
+        return "\(token.prefix(8))...\(token.suffix(8))"
     }
 
     func clearAPIKey() {
