@@ -26,5 +26,11 @@ struct DeepSeekMenuMonitorApp: App {
                 .environmentObject(appState)
         }
         .defaultSize(width: 620, height: 560)
+
+        Window("DeepSeek 登录浏览器", id: "login-browser") {
+            DeepSeekLoginBrowserWindowView()
+                .environmentObject(appState)
+        }
+        .defaultSize(width: 900, height: 700)
     }
 }

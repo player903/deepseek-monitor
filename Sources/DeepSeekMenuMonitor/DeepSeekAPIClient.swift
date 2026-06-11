@@ -1,4 +1,5 @@
 import Foundation
+import LocalAuthentication
 import Security
 
 enum DeepSeekAPIError: LocalizedError {
@@ -83,13 +84,18 @@ final class KeychainService {
     }
 
     private func readSecret(account: String) -> String? {
-        let query: [String: Any] = [
+        let context = LAContext()
+        context.interactionNotAllowed = true
+
+        var query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
             kSecAttrAccount as String: account,
             kSecMatchLimit as String: kSecMatchLimitOne,
-            kSecReturnData as String: true
+            kSecReturnData as String: true,
+            kSecUseAuthenticationContext as String: context
         ]
+        query[kSecUseAuthenticationUI as String] = kSecUseAuthenticationUISkip
 
         var item: CFTypeRef?
         let status = SecItemCopyMatching(query as CFDictionary, &item)

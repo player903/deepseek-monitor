@@ -17,24 +17,22 @@ final class AppState: ObservableObject {
 
     private let apiClient = DeepSeekAPIClient()
     private var refreshTask: Task<Void, Never>?
-    private var browserTokenReadTask: Task<Void, Never>?
+    private var apiKey = ""
+    private var platformAuthorization = ""
+    private var hasLoadedStoredCredentials = false
 
     init() {
         let savedInterval = UserDefaults.standard.double(forKey: UserDefaultsKeys.refreshInterval)
         self.refreshInterval = savedInterval > 0 ? savedInterval : 300
-        self.apiKeyDraft = KeychainService.shared.readAPIKey() ?? ""
-        self.platformAuthorizationDraft = KeychainService.shared.readPlatformAuthorization() ?? ""
         restartTimer()
-        readPlatformAuthorizationFromBrowserAutomatically()
     }
 
     deinit {
         refreshTask?.cancel()
-        browserTokenReadTask?.cancel()
     }
 
     var hasAPIKey: Bool {
-        !(KeychainService.shared.readAPIKey() ?? "").isEmpty
+        !apiKey.isEmpty
     }
 
     var menuBarTitle: String {
@@ -82,9 +80,13 @@ final class AppState: ObservableObject {
 
     func saveAPIKey() {
         do {
-            try KeychainService.shared.saveAPIKey(apiKeyDraft.trimmingCharacters(in: .whitespacesAndNewlines))
+            let trimmedAPIKey = apiKeyDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+            try KeychainService.shared.saveAPIKey(trimmedAPIKey)
+            apiKey = trimmedAPIKey
+            apiKeyDraft = trimmedAPIKey
+            hasLoadedStoredCredentials = true
             snapshot.lastError = nil
-            Task { await refreshNow() }
+            Task { await refreshNow(loadStoredCredentials: false) }
         } catch {
             snapshot.lastError = "保存 API Key 失败：\(error.localizedDescription)"
         }
@@ -92,60 +94,57 @@ final class AppState: ObservableObject {
 
     func savePlatformCredentials() {
         do {
-            try KeychainService.shared.savePlatformAuthorization(platformAuthorizationDraft.trimmingCharacters(in: .whitespacesAndNewlines))
+            let trimmedAuthorization = platformAuthorizationDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+            try KeychainService.shared.savePlatformAuthorization(trimmedAuthorization)
+            platformAuthorization = trimmedAuthorization
+            platformAuthorizationDraft = trimmedAuthorization
+            hasLoadedStoredCredentials = true
             snapshot.usageSummary = nil
             snapshot.usageAvailability = .unknown
             snapshot.lastError = nil
-            Task { await refreshNow() }
+            Task { await refreshNow(loadStoredCredentials: false) }
         } catch {
             snapshot.lastError = "保存 Platform 凭据失败：\(error.localizedDescription)"
         }
     }
 
-    func readPlatformAuthorizationFromBrowser() {
-        readPlatformAuthorizationFromBrowserInBackground(isAutomatic: false, allowAppleScriptFallback: true)
+    func prepareLoginBrowserAuthorizationCapture() {
+        browserTokenReadStatus = "等待内置浏览器登录完成，登录成功后会自动读取。"
     }
 
-    private func readPlatformAuthorizationFromBrowserAutomatically() {
-        readPlatformAuthorizationFromBrowserInBackground(isAutomatic: true, allowAppleScriptFallback: false)
+    func usePlatformAuthorizationFromLoginBrowser(rawToken: String) {
+        guard let token = BrowserTokenReader.platformAuthorizationToken(fromRawUserToken: rawToken) else {
+            browserTokenReadStatus = "读取失败：当前页面未找到 localStorage.userToken，请确认已登录并停留在 platform.deepseek.com。"
+            return
+        }
+
+        applyPlatformAuthorization(token, source: "内置浏览器")
     }
 
-    private func readPlatformAuthorizationFromBrowserInBackground(isAutomatic: Bool, allowAppleScriptFallback: Bool) {
-        guard browserTokenReadTask == nil else { return }
+    func failReadingPlatformAuthorizationFromLoginBrowser(_ error: Error) {
+        browserTokenReadStatus = "读取失败：\(error.localizedDescription)"
+        snapshot.lastError = error.localizedDescription
+    }
 
-        if !isAutomatic {
-            browserTokenReadStatus = "正在从浏览器读取..."
-        }
+    func loadStoredCredentialsIfNeeded(force: Bool = false) {
+        guard force || !hasLoadedStoredCredentials else { return }
 
-        browserTokenReadTask = Task { [weak self] in
-            let result = await Task.detached(priority: .utility) {
-                Result { try BrowserTokenReader.readPlatformAuthorizationToken(allowAppleScriptFallback: allowAppleScriptFallback) }
-            }.value
+        apiKey = KeychainService.shared.readAPIKey() ?? ""
+        platformAuthorization = KeychainService.shared.readPlatformAuthorization() ?? ""
+        apiKeyDraft = apiKey
+        platformAuthorizationDraft = platformAuthorization
+        hasLoadedStoredCredentials = true
+    }
 
-            guard let self else { return }
-            self.browserTokenReadTask = nil
-
-            switch result {
-            case let .success(token):
-                self.platformAuthorizationDraft = token
-                self.browserTokenReadStatus = "已读取：\(Self.maskToken(token))，长度 \(token.count)"
-                do {
-                    try KeychainService.shared.savePlatformAuthorization(token)
-                    self.snapshot.usageSummary = nil
-                    self.snapshot.usageAvailability = .unknown
-                    self.snapshot.lastError = nil
-                    Task { await self.refreshNow() }
-                } catch {
-                    self.browserTokenReadStatus = "保存失败：\(error.localizedDescription)"
-                    self.snapshot.lastError = "保存 Platform 凭据失败：\(error.localizedDescription)"
-                }
-            case let .failure(error):
-                if !isAutomatic {
-                    self.browserTokenReadStatus = "读取失败：\(error.localizedDescription)"
-                    self.snapshot.lastError = error.localizedDescription
-                }
-            }
-        }
+    private func applyPlatformAuthorization(_ token: String, source: String) {
+        platformAuthorization = token
+        platformAuthorizationDraft = token
+        hasLoadedStoredCredentials = true
+        browserTokenReadStatus = "已读取（\(source)）：\(Self.maskToken(token))，长度 \(token.count)"
+        snapshot.usageSummary = nil
+        snapshot.usageAvailability = .unknown
+        snapshot.lastError = nil
+        Task { await refreshNow(loadStoredCredentials: false) }
     }
 
     private static func maskToken(_ token: String) -> String {
@@ -156,7 +155,9 @@ final class AppState: ObservableObject {
     func clearAPIKey() {
         do {
             try KeychainService.shared.deleteAPIKey()
+            apiKey = ""
             apiKeyDraft = ""
+            hasLoadedStoredCredentials = true
             snapshot = AppSnapshot()
         } catch {
             snapshot.lastError = "删除 API Key 失败：\(error.localizedDescription)"
@@ -166,7 +167,9 @@ final class AppState: ObservableObject {
     func clearPlatformCredentials() {
         do {
             try KeychainService.shared.deletePlatformAuthorization()
+            platformAuthorization = ""
             platformAuthorizationDraft = ""
+            hasLoadedStoredCredentials = true
             snapshot.usageSummary = nil
             snapshot.usageAvailability = .unknown
         } catch {
@@ -179,8 +182,12 @@ final class AppState: ObservableObject {
         NSApplication.shared.activate(ignoringOtherApps: true)
     }
 
-    func refreshNow() async {
-        guard let apiKey = KeychainService.shared.readAPIKey(), !apiKey.isEmpty else {
+    func refreshNow(loadStoredCredentials: Bool = false) async {
+        if loadStoredCredentials {
+            loadStoredCredentialsIfNeeded()
+        }
+
+        guard !apiKey.isEmpty else {
             snapshot.lastError = DeepSeekAPIError.missingAPIKey.localizedDescription
             return
         }
@@ -189,7 +196,7 @@ final class AppState: ObservableObject {
             let balance = try await apiClient.fetchBalance(apiKey: apiKey)
             let (usage, availability) = await apiClient.fetchOfficialUsageIfAvailable(
                 apiKey: apiKey,
-                platformAuthorization: KeychainService.shared.readPlatformAuthorization()
+                platformAuthorization: platformAuthorization
             )
 
             snapshot.balance = balance
@@ -207,13 +214,12 @@ final class AppState: ObservableObject {
         refreshTask?.cancel()
         refreshTask = Task { [weak self] in
             guard let self else { return }
-            await self.refreshNow()
 
             while !Task.isCancelled {
                 let interval = UInt64(max(self.refreshInterval, 60) * 1_000_000_000)
                 try? await Task.sleep(nanoseconds: interval)
-                if !Task.isCancelled {
-                    await self.refreshNow()
+                if !Task.isCancelled, self.hasLoadedStoredCredentials, !self.apiKey.isEmpty {
+                    await self.refreshNow(loadStoredCredentials: false)
                 }
             }
         }

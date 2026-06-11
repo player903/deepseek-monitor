@@ -16,7 +16,10 @@ let package = Package(
     targets: [
         .executableTarget(
             name: "DeepSeekMenuMonitor",
-            dependencies: []
+            dependencies: [],
+            linkerSettings: [
+                .linkedFramework("WebKit")
+            ]
         )
     ]
 )

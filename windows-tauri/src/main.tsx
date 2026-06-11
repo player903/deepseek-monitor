@@ -1,6 +1,36 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { invoke } from '@tauri-apps/api/core'
+import { getCurrentWindow } from '@tauri-apps/api/window'
+import {
+  AlertTriangle,
+  BarChart3,
+  Bolt,
+  Brain,
+  CalendarDays,
+  CreditCard,
+  ExternalLink,
+  KeyRound,
+  RefreshCw,
+  Settings,
+  Sparkles,
+  SunMedium,
+  X,
+} from 'lucide-react'
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+  type TooltipContentProps,
+} from 'recharts'
+import { Button } from './components/ui/button'
+import { Card } from './components/ui/card'
+import { Dialog } from './components/ui/dialog'
+import { cn } from './lib/utils'
 import './style.css'
 
 type BalanceInfo = {
@@ -56,7 +86,44 @@ type Snapshot = {
   last_refresh_at?: string
 }
 
+type StatusInfo = {
+  label: string
+  shortLabel: string
+  dotClass: string
+  textClass: string
+}
+
+type TauriWindow = Window &
+  typeof globalThis & {
+    __TAURI_INTERNALS__?: {
+      invoke?: unknown
+    }
+  }
+
 const intervals = [60, 300, 900, 1800]
+const defaultConfig: AppConfig = { api_key: '', platform_authorization: '', refresh_interval_seconds: 300 }
+const previewConfigStorageKey = 'deepseek-monitor-preview-config'
+
+function canUseTauriInvoke() {
+  return typeof (window as TauriWindow).__TAURI_INTERNALS__?.invoke === 'function'
+}
+
+function loadPreviewConfig() {
+  try {
+    const rawConfig = window.localStorage.getItem(previewConfigStorageKey)
+    return rawConfig ? ({ ...defaultConfig, ...JSON.parse(rawConfig) } as AppConfig) : defaultConfig
+  } catch {
+    return defaultConfig
+  }
+}
+
+function savePreviewConfig(config: AppConfig) {
+  try {
+    window.localStorage.setItem(previewConfigStorageKey, JSON.stringify(config))
+  } catch {
+    // Browser preview persistence is best-effort only.
+  }
+}
 
 function formatCurrency(value: number, currency = 'CNY') {
   return new Intl.NumberFormat('zh-CN', {
@@ -64,11 +131,11 @@ function formatCurrency(value: number, currency = 'CNY') {
     currency,
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
-  }).format(value || 0)
+  }).format(Number.isFinite(value) ? value : 0)
 }
 
 function formatInteger(value: number) {
-  return new Intl.NumberFormat('zh-CN').format(value || 0)
+  return new Intl.NumberFormat('zh-CN').format(Number.isFinite(value) ? value : 0)
 }
 
 function compactTokens(value: number) {
@@ -82,8 +149,17 @@ function maskToken(token: string) {
   return `${token.slice(0, 8)}...${token.slice(-8)}`
 }
 
+function chartFallback(): DailyUsage[] {
+  return Array.from({ length: 7 }, () => ({
+    amount: 0,
+    date: '',
+    label: '--',
+    total_tokens: 0,
+  }))
+}
+
 function App() {
-  const [config, setConfig] = useState<AppConfig>({ api_key: '', platform_authorization: '', refresh_interval_seconds: 300 })
+  const [config, setConfig] = useState<AppConfig>(defaultConfig)
   const [snapshot, setSnapshot] = useState<Snapshot>({})
   const [loading, setLoading] = useState(false)
   const [readingBrowserToken, setReadingBrowserToken] = useState(false)
@@ -91,12 +167,20 @@ function App() {
   const [settingsOpen, setSettingsOpen] = useState(false)
 
   async function loadConfig() {
+    if (!canUseTauriInvoke()) {
+      const previewConfig = loadPreviewConfig()
+      setConfig(previewConfig)
+      return previewConfig
+    }
+
     const value = await invoke<AppConfig>('load_config')
     setConfig(value)
     return value
   }
 
   async function refresh() {
+    if (!canUseTauriInvoke()) return
+
     setLoading(true)
     try {
       const value = await invoke<Snapshot>('refresh_now')
@@ -107,9 +191,24 @@ function App() {
   }
 
   async function saveConfig() {
+    if (!canUseTauriInvoke()) {
+      savePreviewConfig(config)
+      setSettingsOpen(false)
+      return
+    }
+
     await invoke('save_config', { config })
     await refresh()
     setSettingsOpen(false)
+  }
+
+  function closeApp() {
+    if (canUseTauriInvoke()) {
+      void getCurrentWindow().close()
+      return
+    }
+
+    window.close()
   }
 
   async function readPlatformAuthorizationFromBrowser(options: { automatic?: boolean; baseConfig?: AppConfig } = {}) {
@@ -118,6 +217,13 @@ function App() {
     if (!options.automatic) setBrowserTokenStatus('正在从浏览器读取...')
 
     try {
+      if (!canUseTauriInvoke()) {
+        if (!options.automatic) {
+          setBrowserTokenStatus('当前是浏览器预览模式，无法读取本机浏览器 Authorization。请在 Windows/Tauri 应用中使用此功能，或手动填写。')
+        }
+        return
+      }
+
       const token = await invoke<string>('read_platform_authorization_from_browser')
       const nextConfig = { ...(options.baseConfig ?? config), platform_authorization: token }
       setConfig(nextConfig)
@@ -145,107 +251,433 @@ function App() {
 
   const primaryBalance = snapshot.balance?.balance_infos?.[0]
   const currency = primaryBalance?.currency?.toUpperCase() || snapshot.usage?.currency || 'CNY'
-  const dailyUsages = snapshot.usage?.daily_usages?.length ? snapshot.usage.daily_usages : Array.from({ length: 7 }, (_, i) => ({ date: '', label: '--', total_tokens: 0, amount: 0 }))
-  const maxTokens = Math.max(1, ...dailyUsages.map((item) => item.total_tokens))
+  const dailyUsages = snapshot.usage?.daily_usages?.length ? snapshot.usage.daily_usages : chartFallback()
+  const weeklyTokens = dailyUsages.reduce((total, item) => total + item.total_tokens, 0)
+  const maxModelTokens = Math.max(1, ...(snapshot.usage?.model_usages ?? []).map((item) => item.total_tokens))
 
-  const status = useMemo(() => {
-    if (!config.api_key) return { text: '未配置 API Key', color: 'orange' }
-    if (!snapshot.balance) return { text: '等待刷新', color: '#999' }
-    return snapshot.balance.is_available ? { text: '账户可用', color: '#18a058' } : { text: '账户不可用', color: '#d03050' }
+  const status = useMemo<StatusInfo>(() => {
+    if (!config.api_key) {
+      return {
+        dotClass: 'bg-amber-300 shadow-[0_0_14px_rgba(252,211,77,0.7)]',
+        label: '未配置 API Key',
+        shortLabel: '未配置',
+        textClass: 'text-amber-100',
+      }
+    }
+
+    if (!snapshot.balance) {
+      return {
+        dotClass: 'bg-white/70 shadow-[0_0_14px_rgba(255,255,255,0.45)]',
+        label: '等待刷新',
+        shortLabel: '刷新中',
+        textClass: 'text-white/80',
+      }
+    }
+
+    return snapshot.balance.is_available
+      ? {
+          dotClass: 'bg-emerald-300 shadow-[0_0_14px_rgba(110,231,183,0.75)]',
+          label: '账户可用',
+          shortLabel: '可用',
+          textClass: 'text-emerald-100',
+        }
+      : {
+          dotClass: 'bg-red-300 shadow-[0_0_14px_rgba(252,165,165,0.75)]',
+          label: '账户不可用',
+          shortLabel: '不可用',
+          textClass: 'text-red-100',
+        }
   }, [config.api_key, snapshot.balance])
 
   return (
-    <main className="app">
-      <section className="header">
-        <div className="logo">✦</div>
-        <div>
-          <h1>DeepSeek Monitor</h1>
-          <div className="status"><span style={{ background: status.color }} />{status.text} · {snapshot.last_refresh_at || '尚未刷新'}</div>
-        </div>
-        <div className="spacer" />
-        <button onClick={refresh} disabled={loading}>{loading ? '刷新中' : '刷新'}</button>
-        <button onClick={() => setSettingsOpen(true)}>设置</button>
-      </section>
+    <main className="h-screen overflow-hidden bg-[#08202b] text-white">
+      <div className="relative h-full overflow-hidden p-2">
+        <div className="absolute inset-0 bg-[linear-gradient(135deg,#0b4056_0%,#136069_33%,#d6b962_68%,#071c2c_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_16%,rgba(82,214,255,0.30),transparent_34%),radial-gradient(circle_at_88%_18%,rgba(255,230,142,0.38),transparent_35%),linear-gradient(145deg,rgba(255,255,255,0.22),transparent_44%,rgba(75,172,255,0.18))]" />
 
-      <section className="balance-card">
-        <div className="muted-row"><span>余额</span><span>{currency}</span></div>
-        <div className="balance-value">{primaryBalance ? formatCurrency(Number(primaryBalance.total_balance), currency) : '未配置'}</div>
-        {primaryBalance ? (
-          <div className="pill-grid">
-            <div><span>赠金</span><b>{formatCurrency(Number(primaryBalance.granted_balance), currency)}</b></div>
-            <div><span>充值</span><b>{formatCurrency(Number(primaryBalance.topped_up_balance), currency)}</b></div>
+        <div className="relative mx-auto flex h-full w-full max-w-[440px] flex-col rounded-[30px] border border-white/40 bg-white/10 p-3 shadow-[0_24px_70px_rgba(14,32,50,0.38)] backdrop-blur-2xl">
+          <Header loading={loading} onClose={closeApp} onRefresh={refresh} onSettings={() => setSettingsOpen(true)} status={status} snapshot={snapshot} />
+
+          <div className="glass-scroll min-h-0 flex-1 overflow-y-auto pr-1">
+            <BalancePanel currency={currency} primaryBalance={primaryBalance} status={status} snapshot={snapshot} />
+
+            <ModelUsagePanel maxTokens={maxModelTokens} snapshot={snapshot} />
+
+            <TrendPanel dailyUsages={dailyUsages} snapshot={snapshot} weeklyTokens={weeklyTokens} />
+
+            {snapshot.last_error && (
+              <div className="mt-3 flex gap-2 rounded-[16px] border border-red-300/24 bg-red-500/16 p-3 text-xs font-medium text-red-50">
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-200" />
+                <span>{snapshot.last_error}</span>
+              </div>
+            )}
           </div>
-        ) : <p className="muted">请在设置中填写 DeepSeek API Key。</p>}
-      </section>
 
-      <section className="metric-grid">
-        <Metric title="今日花费" value={snapshot.usage ? formatCurrency(snapshot.usage.today_amount, snapshot.usage.currency) : '--'} subtitle={snapshot.usage ? `${formatInteger(snapshot.usage.today_tokens)} Tokens` : '等待用量接口'} />
-        <Metric title="本月花费" value={snapshot.usage ? formatCurrency(snapshot.usage.month_amount, snapshot.usage.currency) : '--'} subtitle={snapshot.usage ? `${formatInteger(snapshot.usage.month_tokens)} Tokens` : '等待用量接口'} />
-      </section>
-
-      <section className="card">
-        <div className="section-title"><h2>模型使用情况</h2><span>{snapshot.usage ? `${snapshot.usage.model_usages.length} 个模型` : '未获取'}</span></div>
-        {snapshot.usage?.model_usages?.length ? snapshot.usage.model_usages.map((item) => (
-          <div className="model-row" key={item.model}>
-            <div className="model-icon">▣</div>
-            <div>
-              <b>{item.model}</b>
-              <p>{formatInteger(item.total_tokens)} Tokens</p>
-            </div>
-            <div className="model-right">
-              <b>{formatCurrency(item.amount, item.currency)}</b>
-              <p>入 {formatInteger(item.input_tokens)} · 出 {formatInteger(item.output_tokens)} · {formatInteger(item.request_count)} 次</p>
-            </div>
-          </div>
-        )) : <p className="muted">{snapshot.usage_error || '请填写 Platform Authorization 后刷新。'}</p>}
-      </section>
-
-      <section className="card">
-        <div className="section-title"><h2>近 7 日用量</h2><span>Tokens</span></div>
-        <div className="chart">
-          {dailyUsages.map((item, index) => (
-            <div className="bar-wrap" key={`${item.label}-${index}`}>
-              <small>{compactTokens(item.total_tokens)}</small>
-              <div className="bar" style={{ height: item.total_tokens > 0 ? Math.max(18, 92 * item.total_tokens / maxTokens) : 18, opacity: item.total_tokens > 0 ? 0.9 : 0.2 }} />
-              <span>{item.label}</span>
-            </div>
-          ))}
-        </div>
-        {!snapshot.usage && <p className="muted">{snapshot.usage_error || '等待用量接口返回。'}</p>}
-      </section>
-
-      {snapshot.last_error && <section className="error">{snapshot.last_error}</section>}
-
-      {settingsOpen && (
-        <div className="modal-backdrop">
-          <section className="settings-modal">
-            <h2>设置</h2>
-            <label>DeepSeek API Key / SK</label>
-            <input type="password" value={config.api_key} onChange={(event) => setConfig({ ...config, api_key: event.target.value })} placeholder="sk-..." />
-            <label>Platform Authorization</label>
-            <input type="password" value={config.platform_authorization} onChange={(event) => setConfig({ ...config, platform_authorization: event.target.value })} placeholder="Bearer ... 或直接填写 token" />
-            <p className="muted">用量接口只需要 Request Headers Authorization。如果只填 token，会自动补 Bearer。</p>
-            <button type="button" onClick={() => readPlatformAuthorizationFromBrowser()} disabled={readingBrowserToken}>
-              {readingBrowserToken ? '读取中...' : '从浏览器读取 Authorization'}
+          <footer className="mt-2 flex shrink-0 items-center justify-between text-xs font-medium text-white/72">
+            <a className="inline-flex items-center gap-1 transition hover:text-white" href="https://platform.deepseek.com/usage">
+              DeepSeek 控制台
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            <button className="transition hover:text-white" onClick={closeApp} type="button">
+              关闭
             </button>
-            {browserTokenStatus && <p className="muted">{browserTokenStatus}</p>}
-            <label>刷新间隔</label>
-            <select value={config.refresh_interval_seconds} onChange={(event) => setConfig({ ...config, refresh_interval_seconds: Number(event.target.value) })}>
-              {intervals.map((value) => <option value={value} key={value}>{value / 60} 分钟</option>)}
-            </select>
-            <div className="modal-actions">
-              <button onClick={() => setSettingsOpen(false)}>取消</button>
-              <button onClick={saveConfig}>保存并刷新</button>
-            </div>
-          </section>
+          </footer>
         </div>
-      )}
+      </div>
+
+      <SettingsDialog
+        browserTokenStatus={browserTokenStatus}
+        config={config}
+        onConfigChange={setConfig}
+        onOpenChange={setSettingsOpen}
+        onReadBrowserToken={() => readPlatformAuthorizationFromBrowser()}
+        onSave={saveConfig}
+        open={settingsOpen}
+        readingBrowserToken={readingBrowserToken}
+      />
     </main>
   )
 }
 
-function Metric({ title, value, subtitle }: { title: string; value: string; subtitle: string }) {
-  return <section className="metric"><span>{title}</span><b>{value}</b><small>{subtitle}</small></section>
+function Header({
+  loading,
+  onClose,
+  onRefresh,
+  onSettings,
+  snapshot,
+  status,
+}: {
+  loading: boolean
+  onClose: () => void
+  onRefresh: () => void
+  onSettings: () => void
+  snapshot: Snapshot
+  status: StatusInfo
+}) {
+  return (
+    <header className="mb-2.5 flex shrink-0 items-center gap-3">
+      <div className="grid h-10 w-10 shrink-0 place-items-center rounded-[13px] bg-gradient-to-br from-blue-500 to-cyan-300 shadow-[0_10px_24px_rgba(59,130,246,0.48)]">
+        <Sparkles className="h-5.5 w-5.5 text-white" />
+      </div>
+
+      <div className="min-w-0 flex-1">
+        <h1 className="truncate text-[22px] font-extrabold leading-tight tracking-normal text-white">DeepSeek Monitor</h1>
+        <div className="mt-1 flex items-center gap-1.5 truncate text-[11px] font-medium text-white/72">
+          <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', status.dotClass)} />
+          <span>{status.label}</span>
+          <span>·</span>
+          <span className="truncate">{snapshot.last_refresh_at || '尚未刷新'}</span>
+        </div>
+      </div>
+
+      <div className="flex shrink-0 items-center gap-1.5">
+        <Button aria-label="立即刷新" disabled={loading} onClick={onRefresh} size="iconLg" type="button" variant="default">
+          <RefreshCw className={cn('h-5 w-5', loading && 'animate-spin')} />
+        </Button>
+        <Button aria-label="设置" onClick={onSettings} size="iconLg" type="button" variant="default">
+          <Settings className="h-5 w-5" />
+        </Button>
+        <Button aria-label="关闭" onClick={onClose} size="iconLg" type="button" variant="default">
+          <X className="h-5 w-5" />
+        </Button>
+      </div>
+    </header>
+  )
+}
+
+function BalancePanel({
+  currency,
+  primaryBalance,
+  snapshot,
+  status,
+}: {
+  currency: string
+  primaryBalance?: BalanceInfo
+  snapshot: Snapshot
+  status: StatusInfo
+}) {
+  return (
+    <Card className="p-3.5">
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2 text-base font-bold">
+          <CreditCard className="h-5 w-5 text-white" />
+          <span>账户余额</span>
+        </div>
+        <div className="inline-flex items-center gap-2 rounded-full border border-white/16 bg-white/10 px-3 py-1.5">
+          <span className={cn('h-2 w-2 rounded-full', status.dotClass)} />
+          <span className={cn('text-sm font-bold', status.textClass)}>{status.shortLabel}</span>
+        </div>
+      </div>
+
+      <div className="mb-3 truncate bg-gradient-to-b from-white to-blue-300 bg-clip-text text-[38px] font-black leading-none tracking-normal text-transparent drop-shadow-[0_8px_16px_rgba(59,130,246,0.35)]">
+        {primaryBalance ? formatCurrency(Number(primaryBalance.total_balance), currency) : '未配置'}
+      </div>
+
+      {primaryBalance ? (
+        <div className="mb-3 grid grid-cols-2 gap-2.5">
+          <BalanceChip label="赠金" value={formatCurrency(Number(primaryBalance.granted_balance), currency)} />
+          <BalanceChip label="充值" value={formatCurrency(Number(primaryBalance.topped_up_balance), currency)} />
+        </div>
+      ) : (
+        <p className="mb-3 text-xs font-medium text-white/72">点击设置填写 DeepSeek API Key 后开始监控。</p>
+      )}
+
+      <div className="grid grid-cols-2 gap-3">
+        <MetricCard
+          icon={<SunMedium className="h-5 w-5" />}
+          subtitle={snapshot.usage ? `${formatInteger(snapshot.usage.today_tokens)} Tokens` : '等待用量接口'}
+          title="当日消耗"
+          value={snapshot.usage ? formatCurrency(snapshot.usage.today_amount, snapshot.usage.currency) : '--'}
+        />
+        <MetricCard
+          icon={<CalendarDays className="h-5 w-5" />}
+          subtitle={snapshot.usage ? `${formatInteger(snapshot.usage.month_tokens)} Tokens` : '等待用量接口'}
+          title="本月花费"
+          value={snapshot.usage ? formatCurrency(snapshot.usage.month_amount, snapshot.usage.currency) : '--'}
+        />
+      </div>
+    </Card>
+  )
+}
+
+function BalanceChip({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-[14px] border border-white/12 bg-white/10 px-3 py-2">
+      <span className="block text-[11px] font-medium text-white/62">{label}</span>
+      <strong className="mt-1 block truncate text-xs font-bold text-white/92">{value}</strong>
+    </div>
+  )
+}
+
+function MetricCard({ icon, subtitle, title, value }: { icon: React.ReactNode; subtitle: string; title: string; value: string }) {
+  return (
+    <div className="rounded-[18px] border border-white/16 bg-white/12 p-2.5">
+      <div className="mb-2 flex items-center gap-2 text-sm font-bold text-amber-300">
+        {icon}
+        <span>{title}</span>
+      </div>
+      <strong className="block truncate text-[24px] font-black leading-none tracking-normal text-amber-300">{value}</strong>
+      <span className="mt-2 block truncate text-[10px] font-medium text-white/68">{subtitle}</span>
+    </div>
+  )
+}
+
+function ModelUsagePanel({ maxTokens, snapshot }: { maxTokens: number; snapshot: Snapshot }) {
+  const usages = snapshot.usage?.model_usages ?? []
+
+  return (
+    <Card className="mt-2 p-3">
+      <SectionTitle icon={<Bolt className="h-4.5 w-4.5" />} title="模型使用情况" trailing={snapshot.usage ? `${usages.length} 个模型` : '未获取'} />
+
+      <div className="mt-2.5 space-y-2">
+        {usages.length ? (
+          usages.map((item) => <ModelRow item={item} key={item.model} maxTokens={maxTokens} />)
+        ) : (
+          <div className="flex gap-3 rounded-[18px] border border-white/14 bg-white/10 p-2.5">
+            <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/12 text-cyan-200">
+              <Bolt className="h-5 w-5" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="font-bold text-white">暂无模型数据</div>
+              <p className="mt-1 text-xs font-medium leading-relaxed text-white/68">
+                {snapshot.usage_error || '请填写 Platform Authorization 后刷新。'}
+              </p>
+            </div>
+          </div>
+        )}
+      </div>
+    </Card>
+  )
+}
+
+function ModelRow({ item, maxTokens }: { item: ModelUsage; maxTokens: number }) {
+  const isPro = item.model.toLowerCase().includes('pro')
+  const accentClass = isPro ? 'from-fuchsia-400 to-violet-500 shadow-fuchsia-400/36' : 'from-cyan-300 to-blue-500 shadow-cyan-300/36'
+  const progress = Math.max(4, Math.round((item.total_tokens / maxTokens) * 100))
+
+  return (
+    <div className="flex gap-3 rounded-[18px] border border-white/14 bg-white/10 p-2.5">
+      <div className={cn('grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full bg-gradient-to-br shadow-lg', accentClass)}>
+        {isPro ? <Brain className="h-6 w-6 text-white" /> : <Bolt className="h-6 w-6 fill-white text-white" />}
+      </div>
+
+      <div className="min-w-0 flex-1">
+        <div className="flex items-baseline justify-between gap-3">
+          <strong className="truncate text-[17px] font-extrabold text-white">{item.model}</strong>
+          <strong className="shrink-0 text-sm font-extrabold text-white/94">{formatCurrency(item.amount, item.currency)}</strong>
+        </div>
+
+        <div className="mt-1 flex items-center justify-between gap-3 text-xs font-medium text-white/78">
+          <span className="truncate">{formatInteger(item.total_tokens)} Tokens</span>
+          <span className="shrink-0 text-white/58">{compactTokens(item.total_tokens)}</span>
+        </div>
+
+        <div className="mt-2 h-2 overflow-hidden rounded-full border border-white/14 bg-slate-950/22">
+          <div
+            className={cn('h-full rounded-full bg-gradient-to-r shadow-[0_0_12px_currentColor]', isPro ? 'from-fuchsia-400 to-violet-400 text-fuchsia-300' : 'from-blue-400 to-cyan-200 text-cyan-200')}
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+
+        <div className="mt-2 truncate text-[10px] font-medium text-white/62">
+          入 {formatInteger(item.input_tokens)} · 出 {formatInteger(item.output_tokens)} · {formatInteger(item.request_count)} 次
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function TrendPanel({ dailyUsages, snapshot, weeklyTokens }: { dailyUsages: DailyUsage[]; snapshot: Snapshot; weeklyTokens: number }) {
+  const data = dailyUsages.map((item) => ({
+    amount: item.amount,
+    label: item.label,
+    tokens: item.total_tokens,
+    tokensLabel: compactTokens(item.total_tokens),
+  }))
+
+  return (
+    <Card className="mt-2 p-3">
+      <SectionTitle icon={<BarChart3 className="h-4.5 w-4.5" />} title="消耗趋势" trailing={`合计 ${compactTokens(weeklyTokens) || '0'}`} />
+
+      <div className="mt-2.5 h-[104px]">
+        <ResponsiveContainer height="100%" width="100%">
+          <BarChart data={data} margin={{ bottom: 0, left: -24, right: 0, top: 18 }}>
+            <defs>
+              <linearGradient id="tokenGradient" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stopColor="#dbeafe" />
+                <stop offset="42%" stopColor="#60a5fa" />
+                <stop offset="100%" stopColor="#22d3ee" />
+              </linearGradient>
+            </defs>
+            <CartesianGrid stroke="rgba(255,255,255,0.12)" strokeDasharray="3 8" vertical={false} />
+            <XAxis axisLine={false} dataKey="label" tick={{ fill: 'rgba(255,255,255,0.78)', fontSize: 12, fontWeight: 600 }} tickLine={false} />
+            <YAxis axisLine={false} hide tickLine={false} />
+            <Tooltip content={<UsageTooltip />} cursor={{ fill: 'rgba(255,255,255,0.08)', radius: 8 }} />
+            <Bar dataKey="tokens" fill="url(#tokenGradient)" maxBarSize={32} minPointSize={dailyUsages.some((item) => item.total_tokens > 0) ? 4 : 18} radius={[8, 8, 8, 8]} />
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+
+      {!snapshot.usage && <p className="mt-2 text-xs font-medium leading-relaxed text-white/68">{snapshot.usage_error || '等待用量接口返回。'}</p>}
+    </Card>
+  )
+}
+
+function UsageTooltip({ active, payload, label }: Partial<TooltipContentProps<number, string>>) {
+  if (!active || !payload?.length) return null
+  const tokens = Number(payload[0]?.value ?? 0)
+  const amount = Number(payload[0]?.payload?.amount ?? 0)
+
+  return (
+    <div className="rounded-[14px] border border-white/18 bg-slate-950/78 px-3 py-2 text-xs text-white shadow-xl backdrop-blur-xl">
+      <div className="font-bold">{label}</div>
+      <div className="mt-1 text-white/72">{formatInteger(tokens)} Tokens</div>
+      <div className="text-white/72">{formatCurrency(amount)}</div>
+    </div>
+  )
+}
+
+function SectionTitle({ icon, title, trailing }: { icon: React.ReactNode; title: string; trailing: string }) {
+  return (
+    <div className="flex items-center gap-2">
+      <span className="text-cyan-200">{icon}</span>
+      <h2 className="text-[15px] font-extrabold text-white">{title}</h2>
+      <span className="ml-auto text-xs font-bold text-white/72">{trailing}</span>
+    </div>
+  )
+}
+
+function SettingsDialog({
+  browserTokenStatus,
+  config,
+  onConfigChange,
+  onOpenChange,
+  onReadBrowserToken,
+  onSave,
+  open,
+  readingBrowserToken,
+}: {
+  browserTokenStatus: string
+  config: AppConfig
+  onConfigChange: (config: AppConfig) => void
+  onOpenChange: (open: boolean) => void
+  onReadBrowserToken: () => void
+  onSave: () => void
+  open: boolean
+  readingBrowserToken: boolean
+}) {
+  return (
+    <Dialog onOpenChange={onOpenChange} open={open} title="设置">
+      <div className="space-y-4">
+        <Field icon={<KeyRound className="h-4 w-4" />} label="DeepSeek API Key / SK">
+          <input
+            className="field-input"
+            onChange={(event) => onConfigChange({ ...config, api_key: event.target.value })}
+            placeholder="sk-..."
+            type="password"
+            value={config.api_key}
+          />
+        </Field>
+
+        <Field icon={<CreditCard className="h-4 w-4" />} label="Platform Authorization">
+          <input
+            className="field-input"
+            onChange={(event) => onConfigChange({ ...config, platform_authorization: event.target.value })}
+            placeholder="Bearer ... 或直接填写 token"
+            type="password"
+            value={config.platform_authorization}
+          />
+          <p className="mt-2 text-[11px] font-medium leading-relaxed text-white/60">用量接口只需要 Request Headers Authorization。如果只填 token，会自动补 Bearer。</p>
+        </Field>
+
+        <Button disabled={readingBrowserToken} onClick={onReadBrowserToken} type="button" variant="default">
+          <Sparkles className="h-4 w-4" />
+          {readingBrowserToken ? '读取中...' : '从浏览器读取 Authorization'}
+        </Button>
+
+        {browserTokenStatus && (
+          <p className={cn('rounded-[14px] border px-3 py-2 text-xs font-medium', browserTokenStatus.startsWith('已读取') ? 'border-emerald-300/24 bg-emerald-400/12 text-emerald-100' : 'border-red-300/24 bg-red-400/12 text-red-100')}>
+            {browserTokenStatus}
+          </p>
+        )}
+
+        <Field icon={<RefreshCw className="h-4 w-4" />} label="刷新间隔">
+          <select
+            className="field-input"
+            onChange={(event) => onConfigChange({ ...config, refresh_interval_seconds: Number(event.target.value) })}
+            value={config.refresh_interval_seconds}
+          >
+            {intervals.map((value) => (
+              <option key={value} value={value}>
+                {value / 60} 分钟
+              </option>
+            ))}
+          </select>
+        </Field>
+
+        <div className="flex justify-end gap-2 pt-1">
+          <Button onClick={() => onOpenChange(false)} type="button" variant="ghost">
+            取消
+          </Button>
+          <Button onClick={onSave} type="button" variant="primary">
+            保存并刷新
+          </Button>
+        </div>
+      </div>
+    </Dialog>
+  )
+}
+
+function Field({ children, icon, label }: { children: React.ReactNode; icon: React.ReactNode; label: string }) {
+  return (
+    <label className="block">
+      <span className="mb-2 flex items-center gap-2 text-xs font-bold text-white/74">
+        {icon}
+        {label}
+      </span>
+      {children}
+    </label>
+  )
 }
 
 createRoot(document.getElementById('root')!).render(<App />)
