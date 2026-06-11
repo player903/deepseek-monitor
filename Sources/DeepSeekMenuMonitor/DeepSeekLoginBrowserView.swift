@@ -104,6 +104,7 @@ final class DeepSeekLoginBrowserSession: NSObject, ObservableObject {
         canGoForward = webView.canGoForward
     }
 
+    // 报告前再次校验并去重，避免页面轮询时重复覆盖同一个 token。
     private func reportDetectedRawUserToken(_ rawToken: String) -> Bool {
         let trimmed = rawToken.trimmingCharacters(in: .whitespacesAndNewlines)
         guard let token = BrowserTokenReader.platformAuthorizationToken(fromRawUserToken: trimmed),
@@ -120,12 +121,14 @@ final class DeepSeekLoginBrowserSession: NSObject, ObservableObject {
         BrowserTokenReader.platformAuthorizationToken(fromRawUserToken: rawToken)
     }
 
+    // 首次进入页面时记录已有 token，防止还没登录就把旧登录态当成新结果。
     private func capturePlatformTokenBaselineIfNeeded(_ token: String?) {
         guard !hasCapturedPlatformTokenBaseline else { return }
         baselinePlatformToken = token
         hasCapturedPlatformTokenBaseline = true
     }
 
+    // 登录流程开始前持续更新基线，只有用户真正登录后的变化才会被采纳。
     private func updatePlatformTokenBaselineBeforeLogin(_ token: String?) {
         guard !hasObservedLoginFlow, !hasObservedBrowserInteraction else { return }
 
@@ -138,6 +141,7 @@ final class DeepSeekLoginBrowserSession: NSObject, ObservableObject {
         }
     }
 
+    // 主框架从登录页回到 platform 页面时，开始主动检测 localStorage 中的新 token。
     private func observeMainFrameNavigation(to url: URL) {
         if isLoginFlowURL(url) {
             hasObservedLoginFlow = true
@@ -149,6 +153,7 @@ final class DeepSeekLoginBrowserSession: NSObject, ObservableObject {
         startTokenDetectionAfterLogin()
     }
 
+    // 页面快照只在用户进入过登录流程或发生交互后才处理，避免刚打开页面就误读。
     private func handleRawUserTokenSnapshot(_ rawToken: String, href: String?) -> Bool {
         observeFrameURL(from: href)
         let token = platformToken(from: rawToken)
@@ -163,6 +168,7 @@ final class DeepSeekLoginBrowserSession: NSObject, ObservableObject {
         return reportRawUserTokenFromPage(rawToken, href: href, allowLoginURL: true)
     }
 
+    // localStorage 变化通常意味着登录完成或扫码确认，仍需和基线对比后再上报。
     private func handleRawUserTokenChange(_ rawToken: String, href: String?) -> Bool {
         observeFrameURL(from: href)
         let token = platformToken(from: rawToken)
@@ -177,6 +183,7 @@ final class DeepSeekLoginBrowserSession: NSObject, ObservableObject {
         return reportRawUserTokenFromPage(rawToken, href: href, allowLoginURL: true)
     }
 
+    // 登录页里提前出现的 token 先暂存，等跳回平台页面后再认为登录完成。
     private func reportRawUserTokenFromPage(_ rawToken: String, href: String?, allowLoginURL: Bool = false) -> Bool {
         guard platformToken(from: rawToken) != nil else { return false }
 
@@ -224,6 +231,7 @@ final class DeepSeekLoginBrowserSession: NSObject, ObservableObject {
         startTokenDetectionAfterLogin()
     }
 
+    // 进入登录页后短时间轮询 localStorage，兼容账号密码登录和扫码登录的不同回跳时机。
     private func startTokenDetectionAfterLogin() {
         guard !isDetectingTokenAfterLogin else { return }
 
@@ -242,6 +250,7 @@ final class DeepSeekLoginBrowserSession: NSObject, ObservableObject {
         DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: workItem)
     }
 
+    // 最多轮询约 90 秒；扫码登录可能比普通表单登录更晚写入 userToken。
     private func detectRawUserTokenAfterLogin() {
         guard isDetectingTokenAfterLogin else { return }
 
@@ -266,6 +275,7 @@ final class DeepSeekLoginBrowserSession: NSObject, ObservableObject {
         }
     }
 
+    // 登录流程可能经过 DeepSeek 自身、OAuth 或第三方扫码页面，所以 host 判断需要放宽。
     private func isLoginFlowURL(_ url: URL) -> Bool {
         let host = url.host?.lowercased() ?? ""
         let pathAndQuery = "\(url.path)?\(url.query ?? "")".lowercased()
@@ -286,6 +296,7 @@ final class DeepSeekLoginBrowserSession: NSObject, ObservableObject {
             || host.contains("oauth")
     }
 
+    // 只有回到非登录路径的 platform.deepseek.com，才认为页面已经进入登录后的控制台。
     private func isPostLoginPlatformURL(_ url: URL) -> Bool {
         guard url.host?.lowercased() == "platform.deepseek.com" else { return false }
 
@@ -429,6 +440,7 @@ extension DeepSeekLoginBrowserSession: WKScriptMessageHandler {
         forMainFrameOnly: false
     )
 
+    // 接收页面注入脚本发回的登录视图、路由变化和 localStorage 变化事件。
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
         guard message.name == Self.scriptMessageName,
               let body = message.body as? [String: Any],

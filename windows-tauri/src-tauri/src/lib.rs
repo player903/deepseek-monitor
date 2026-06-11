@@ -117,12 +117,14 @@ async fn refresh_now() -> Result<Snapshot, String> {
 
 #[tauri::command]
 async fn read_platform_authorization_from_browser() -> Result<String, String> {
+    // LevelDB 文件扫描是阻塞 IO，放到 blocking 线程，避免卡住 Tauri 主运行时。
     tokio::task::spawn_blocking(read_platform_authorization_from_browser_files)
         .await
         .map_err(|error| format!("浏览器读取任务失败：{error}"))?
         .map_err(|error| error.to_string())
 }
 
+// 汇总 Chrome/Edge 中扫描到的候选 token，并选择最像 DeepSeek Platform 登录态的一个。
 fn read_platform_authorization_from_browser_files() -> anyhow::Result<String> {
     let mut tokens = Vec::new();
 
@@ -139,6 +141,7 @@ fn read_platform_authorization_from_browser_files() -> anyhow::Result<String> {
         .ok_or_else(|| anyhow::anyhow!("未从 Chrome/Edge 本地存储读取到 platform.deepseek.com 的 userToken"))
 }
 
+// Windows 上 Chrome 和 Edge 的用户数据目录会随安装来源不同落在不同基础路径。
 fn chromium_user_data_bases() -> Vec<PathBuf> {
     let mut bases = Vec::new();
 
@@ -155,6 +158,7 @@ fn chromium_user_data_bases() -> Vec<PathBuf> {
     bases
 }
 
+// localStorage/sessionStorage 最终都存成 LevelDB，只收集这些目录，减少无关文件扫描。
 fn find_leveldb_directories(base: &PathBuf) -> Vec<PathBuf> {
     let mut results = Vec::new();
     visit_dirs(base, &mut |path| {
@@ -182,6 +186,7 @@ where
     }
 }
 
+// LevelDB 文件里是二进制混排文本，只读取 ldb/log 并从中提取候选字符串。
 fn scan_leveldb_directory(directory: &PathBuf) -> Vec<String> {
     let Ok(entries) = fs::read_dir(directory) else { return Vec::new() };
     let mut tokens = Vec::new();
@@ -201,6 +206,7 @@ fn scan_leveldb_directory(directory: &PathBuf) -> Vec<String> {
     tokens
 }
 
+// 先确认文件属于 platform.deepseek.com，再围绕 userToken 关键字截取附近的 token 片段。
 fn extract_tokens_from_leveldb_data(data: &[u8]) -> Vec<String> {
     if !contains_bytes(data, b"platform.deepseek.com") {
         return Vec::new();
@@ -220,6 +226,7 @@ fn extract_tokens_from_leveldb_data(data: &[u8]) -> Vec<String> {
     tokens
 }
 
+// LevelDB 没有直接给出纯 JSON，这里扫描连续的 token 字符串作为候选值。
 fn ascii_token_runs_near(data: &[u8], center: usize, forward_window: usize, backward_window: usize) -> Vec<String> {
     let start = center.saturating_sub(backward_window);
     let end = data.len().min(center + forward_window);
@@ -247,6 +254,7 @@ fn ascii_token_runs_near(data: &[u8], center: usize, forward_window: usize, back
     results
 }
 
+// 候选 token 只允许常见 Base64/Base64URL 字符，过滤掉普通文本和路径。
 fn is_token_byte(byte: u8) -> bool {
     byte.is_ascii_alphanumeric() || matches!(byte, b'_' | b'+' | b'-' | b'/' | b'=')
 }
@@ -264,6 +272,7 @@ fn find_bytes_from(data: &[u8], needle: &[u8], start: usize) -> Option<usize> {
         .find(|&index| &data[index..index + needle.len()] == needle)
 }
 
+// 浏览器存储里会混入 JWT、API Key、时间戳等内容，这里做一层保守判断。
 fn is_likely_platform_user_token(token: &str) -> bool {
     if token.len() < 40 || token.len() > 200 {
         return false;
@@ -286,6 +295,7 @@ fn is_likely_platform_user_token(token: &str) -> bool {
     token.contains('+') || token.contains('/') || token.len() >= 60
 }
 
+// 多个候选值同时出现时，优先选择长度和字符分布更接近 Platform userToken 的字符串。
 fn platform_token_score(token: &str) -> i32 {
     let mut score = 0;
     if token.contains('+') {
@@ -306,6 +316,7 @@ fn platform_token_score(token: &str) -> i32 {
     score
 }
 
+// 余额接口走 DeepSeek OpenAI 兼容 API 域名，只需要用户的 API Key。
 async fn fetch_balance(api_key: &str) -> anyhow::Result<BalanceResponse> {
     let client = reqwest::Client::new();
     let response = client
@@ -324,6 +335,7 @@ async fn fetch_balance(api_key: &str) -> anyhow::Result<BalanceResponse> {
     Ok(serde_json::from_str(&body)?)
 }
 
+// 用量页数据需要同时请求 token 数量和费用，再合并成前端展示结构。
 async fn fetch_usage(config: &AppConfig) -> anyhow::Result<UsageSummary> {
     let now = Local::now();
     let year = now.year();
@@ -338,6 +350,7 @@ async fn fetch_usage(config: &AppConfig) -> anyhow::Result<UsageSummary> {
     build_usage_summary(&amount_json, &cost_json)
 }
 
+// Platform 接口模拟浏览器请求头，Authorization 优先使用浏览器登录态 token。
 async fn fetch_platform_json(url: &str, authorization: &str) -> anyhow::Result<Value> {
     let client = reqwest::Client::new();
     let response = client
@@ -358,6 +371,7 @@ async fn fetch_platform_json(url: &str, authorization: &str) -> anyhow::Result<V
     Ok(serde_json::from_str(&body)?)
 }
 
+// amount 负责 token 数，cost 负责费用；这里按模型维度和日期维度合并。
 fn build_usage_summary(amount_json: &Value, cost_json: &Value) -> anyhow::Result<UsageSummary> {
     let amount_payload = extract_usage_payload(amount_json)?;
     let cost_payload = extract_usage_payload(cost_json)?;
@@ -455,6 +469,7 @@ struct UsagePayload<'a> {
     days: Vec<&'a Value>,
 }
 
+// biz_data 可能是对象或数组，统一转换成后续逻辑需要的 total/days 集合。
 fn extract_usage_payload(value: &Value) -> anyhow::Result<UsagePayload<'_>> {
     let raw = value
         .get("data")
@@ -482,6 +497,7 @@ fn extract_usage_payload(value: &Value) -> anyhow::Result<UsagePayload<'_>> {
     Ok(UsagePayload { total, days })
 }
 
+// 输入 token 包含 prompt 与缓存命中/未命中，输出 token 来自 RESPONSE_TOKEN。
 fn token_breakdown(record: &Value) -> (i64, i64, i64, i64) {
     let prompt = usage_int(record, "PROMPT_TOKEN");
     let cache_hit = usage_int(record, "PROMPT_CACHE_HIT_TOKEN");
@@ -560,6 +576,7 @@ fn normalize_config(mut config: AppConfig) -> AppConfig {
     config
 }
 
+// 写入前统一修正异常刷新间隔，避免旧配置或手填配置导致过于频繁的刷新。
 fn write_config(config: &AppConfig) -> anyhow::Result<()> {
     let normalized = normalize_config(config.clone());
     fs::write(config_path()?, serde_json::to_string_pretty(&normalized)?)?;
@@ -576,6 +593,7 @@ impl DefaultConfig for AppConfig {
         Self { api_key: String::new(), platform_authorization: String::new(), refresh_interval_seconds: 300 }
     }
 
+    // 用户可以保存完整 Bearer，也可以只保存 token；请求前统一补齐前缀。
     fn authorization_for_platform(&self) -> String {
         let raw = self.platform_authorization.trim();
         if raw.is_empty() {

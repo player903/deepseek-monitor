@@ -83,6 +83,7 @@ final class KeychainService {
         }
     }
 
+    // 使用静默查询读取钥匙串；如果系统需要认证，直接返回 nil，避免弹出 macOS 密码框。
     private func readSecret(account: String) -> String? {
         let context = LAContext()
         context.interactionNotAllowed = true
@@ -139,6 +140,7 @@ final class DeepSeekAPIClient {
         self.urlSession = urlSession
     }
 
+    // 官方余额接口只依赖 API Key，用来判断账户余额与可用状态。
     func fetchBalance(apiKey: String) async throws -> DeepSeekBalanceResponse {
         guard !apiKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             throw DeepSeekAPIError.missingAPIKey
@@ -160,6 +162,7 @@ final class DeepSeekAPIClient {
         }
     }
 
+    // 用量需要同时请求 amount 和 cost 两个接口，再合并成 UI 可直接展示的摘要。
     func fetchOfficialUsageIfAvailable(
         apiKey: String,
         platformAuthorization: String?,
@@ -197,6 +200,7 @@ final class DeepSeekAPIClient {
         }
     }
 
+    // Platform 接口接受浏览器登录态 token；没有填写时退回 API Key 的 Bearer 形式。
     private func fetchPlatformUsageJSON(
         apiKey: String,
         platformAuthorization: String?,
@@ -232,6 +236,7 @@ final class DeepSeekAPIClient {
         }
     }
 
+    // 用户可以填完整的 Bearer，也可以只填 token；这里统一成请求头需要的格式。
     private func normalizedAuthorization(_ value: String?) -> String? {
         guard let raw = value?.trimmingCharacters(in: .whitespacesAndNewlines), !raw.isEmpty else {
             return nil
@@ -244,6 +249,7 @@ final class DeepSeekAPIClient {
         return "Bearer \(raw)"
     }
 
+    // DeepSeek 用量接口把 token 数和费用拆在不同响应里，这里按模型和日期合并。
     private func buildUsageSummary(amountJSON: Any, costJSON: Any, currentDate: Date) throws -> UsageSummary {
         let amountPayload = try extractUsagePayload(from: amountJSON)
         let costPayload = try extractUsagePayload(from: costJSON)
@@ -344,6 +350,7 @@ final class DeepSeekAPIClient {
         )
     }
 
+    // biz_data 线上可能返回对象或数组，两种结构都兼容成统一的 total/days 视图。
     private func extractUsagePayload(from json: Any) throws -> (total: [[String: Any]], days: [[String: Any]]) {
         guard let root = json as? [String: Any],
               let data = root["data"] as? [String: Any],
@@ -370,6 +377,7 @@ final class DeepSeekAPIClient {
         )
     }
 
+    // 输入 token 包含普通 prompt、缓存命中和缓存未命中，输出 token 使用 RESPONSE_TOKEN。
     private func tokenBreakdown(from record: [String: Any]) -> (input: Int, output: Int, total: Int, requests: Int) {
         let promptToken = usageInt(from: record, type: "PROMPT_TOKEN")
         let cacheHit = usageInt(from: record, type: "PROMPT_CACHE_HIT_TOKEN")

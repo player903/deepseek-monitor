@@ -104,10 +104,12 @@ const intervals = [60, 300, 900, 1800]
 const defaultConfig: AppConfig = { api_key: '', platform_authorization: '', refresh_interval_seconds: 300 }
 const previewConfigStorageKey = 'deepseek-monitor-preview-config'
 
+// 普通浏览器预览没有 Tauri invoke，先做能力判断再决定走本地命令还是预览降级。
 function canUseTauriInvoke() {
   return typeof (window as TauriWindow).__TAURI_INTERNALS__?.invoke === 'function'
 }
 
+// 预览模式用 localStorage 保存表单，方便只调 UI 时不依赖桌面壳。
 function loadPreviewConfig() {
   try {
     const rawConfig = window.localStorage.getItem(previewConfigStorageKey)
@@ -121,7 +123,7 @@ function savePreviewConfig(config: AppConfig) {
   try {
     window.localStorage.setItem(previewConfigStorageKey, JSON.stringify(config))
   } catch {
-    // Browser preview persistence is best-effort only.
+    // 浏览器预览保存失败不影响 Tauri 正式版，只做静默降级。
   }
 }
 
@@ -149,6 +151,7 @@ function maskToken(token: string) {
   return `${token.slice(0, 8)}...${token.slice(-8)}`
 }
 
+// 没有用量数据时仍然给图表稳定的 7 天占位，避免布局高度跳动。
 function chartFallback(): DailyUsage[] {
   return Array.from({ length: 7 }, () => ({
     amount: 0,
@@ -166,6 +169,7 @@ function App() {
   const [browserTokenStatus, setBrowserTokenStatus] = useState('')
   const [settingsOpen, setSettingsOpen] = useState(false)
 
+  // 配置在 Tauri 里来自 Rust 命令，浏览器预览则使用本地缓存。
   async function loadConfig() {
     if (!canUseTauriInvoke()) {
       const previewConfig = loadPreviewConfig()
@@ -178,6 +182,7 @@ function App() {
     return value
   }
 
+  // 手动刷新只在桌面壳中请求真实接口，避免浏览器预览环境报 invoke 未定义。
   async function refresh() {
     if (!canUseTauriInvoke()) return
 
@@ -190,6 +195,7 @@ function App() {
     }
   }
 
+  // 保存后立即刷新，让设置弹窗关闭时主界面展示最新余额和用量。
   async function saveConfig() {
     if (!canUseTauriInvoke()) {
       savePreviewConfig(config)
@@ -211,6 +217,7 @@ function App() {
     window.close()
   }
 
+  // Windows 版从 Chrome/Edge 本地存储里提取 Platform token，自动读取时失败不打扰用户。
   async function readPlatformAuthorizationFromBrowser(options: { automatic?: boolean; baseConfig?: AppConfig } = {}) {
     if (readingBrowserToken) return
     setReadingBrowserToken(true)
@@ -237,6 +244,7 @@ function App() {
     }
   }
 
+  // 启动时先载入配置，再尝试自动读取浏览器 token，最后刷新主界面数据。
   useEffect(() => {
     loadConfig().then((loadedConfig) => {
       void readPlatformAuthorizationFromBrowser({ automatic: true, baseConfig: loadedConfig })
@@ -244,6 +252,7 @@ function App() {
     })
   }, [])
 
+  // 刷新间隔最小限制在 60 秒，避免误配置导致接口被高频调用。
   useEffect(() => {
     const timer = window.setInterval(refresh, Math.max(config.refresh_interval_seconds, 60) * 1000)
     return () => window.clearInterval(timer)
@@ -527,6 +536,7 @@ function ModelRow({ item, maxTokens }: { item: ModelUsage; maxTokens: number }) 
   )
 }
 
+// Recharts 需要稳定的数据字段，这里把后端 daily_usages 转成图表专用结构。
 function TrendPanel({ dailyUsages, snapshot, weeklyTokens }: { dailyUsages: DailyUsage[]; snapshot: Snapshot; weeklyTokens: number }) {
   const data = dailyUsages.map((item) => ({
     amount: item.amount,

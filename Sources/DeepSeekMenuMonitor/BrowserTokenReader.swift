@@ -5,6 +5,7 @@ struct BrowserTokenReader {
         let value: String
     }
 
+    // DeepSeek 的 userToken 有时是纯字符串，有时是 {"value": "..."}，这里统一取出真实 token。
     static func authorizationToken(fromRawUserToken rawToken: String) -> String? {
         let trimmed = rawToken.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return nil }
@@ -17,6 +18,7 @@ struct BrowserTokenReader {
         return trimmed
     }
 
+    // 只返回看起来像 Platform 登录态的 token，避免把普通字段或 API Key 误当成 Authorization。
     static func platformAuthorizationToken(fromRawUserToken rawToken: String) -> String? {
         guard let token = authorizationToken(fromRawUserToken: rawToken),
               isLikelyPlatformUserToken(token) else {
@@ -26,6 +28,7 @@ struct BrowserTokenReader {
         return token
     }
 
+    // 本地存储里会混入很多字符串，使用长度、字符集和常见前缀做保守过滤。
     private static func isLikelyPlatformUserToken(_ token: String) -> Bool {
         guard token.count >= 40, token.count <= 200 else { return false }
         guard token.range(of: #"^[A-Za-z0-9_+\-/=]+$"#, options: .regularExpression) != nil else { return false }

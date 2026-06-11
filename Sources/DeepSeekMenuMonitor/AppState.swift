@@ -78,6 +78,7 @@ final class AppState: ObservableObject {
         return Self.timeFormatter.string(from: date)
     }
 
+    // 保存后同步内存态并直接刷新，避免后续刷新为了读取最新值再次访问钥匙串。
     func saveAPIKey() {
         do {
             let trimmedAPIKey = apiKeyDraft.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -92,6 +93,7 @@ final class AppState: ObservableObject {
         }
     }
 
+    // Platform Authorization 只用于用量接口，更新后清空旧用量结果再重新请求。
     func savePlatformCredentials() {
         do {
             let trimmedAuthorization = platformAuthorizationDraft.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -108,10 +110,12 @@ final class AppState: ObservableObject {
         }
     }
 
+    // 内置浏览器的读取由登录态回调触发，这里只负责给用户一个等待中的状态。
     func prepareLoginBrowserAuthorizationCapture() {
         browserTokenReadStatus = "等待内置浏览器登录完成，登录成功后会自动读取。"
     }
 
+    // WKWebView 拿到的是 localStorage.userToken 原始值，先统一解析再写入应用状态。
     func usePlatformAuthorizationFromLoginBrowser(rawToken: String) {
         guard let token = BrowserTokenReader.platformAuthorizationToken(fromRawUserToken: rawToken) else {
             browserTokenReadStatus = "读取失败：当前页面未找到 localStorage.userToken，请确认已登录并停留在 platform.deepseek.com。"
@@ -126,6 +130,7 @@ final class AppState: ObservableObject {
         snapshot.lastError = error.localizedDescription
     }
 
+    // 只在明确需要时读钥匙串，避免应用启动或定时刷新时弹出系统密码验证。
     func loadStoredCredentialsIfNeeded(force: Bool = false) {
         guard force || !hasLoadedStoredCredentials else { return }
 
@@ -182,6 +187,7 @@ final class AppState: ObservableObject {
         NSApplication.shared.activate(ignoringOtherApps: true)
     }
 
+    // 默认使用内存中的凭据刷新余额和用量，减少对钥匙串的重复访问。
     func refreshNow(loadStoredCredentials: Bool = false) async {
         if loadStoredCredentials {
             loadStoredCredentialsIfNeeded()
@@ -210,6 +216,7 @@ final class AppState: ObservableObject {
         }
     }
 
+    // 定时刷新只在凭据已经加载且 API Key 存在后运行，避免冷启动阶段误触发刷新。
     func restartTimer() {
         refreshTask?.cancel()
         refreshTask = Task { [weak self] in
